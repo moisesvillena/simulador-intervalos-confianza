@@ -11,12 +11,12 @@
 
   const CFG = Object.assign(
     {
-      docenteEmail: 'mvillenam@udr.edu.ec',
+      docenteEmail: 'mvillena@ecotec.edu.ec',
       institucion: 'Estadística Inferencial · Estimación por Intervalos de Confianza',
       backendType: 'apps_script',
       backendUrl: '',
       supabaseAnonKey: '',
-      formSubmitEndpoint: 'https://formsubmit.co/ajax/mvillenam@udr.edu.ec',
+      formSubmitEndpoint: 'https://formsubmit.co/ajax/mvillena@ecotec.edu.ec',
       examQuestionCount: 10,
       examDurationMinutes: 30,
       passingScorePercent: 60

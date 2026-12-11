@@ -17,11 +17,11 @@ const appsScriptCode = `/**
  * 2. Nunca envía las respuestas correctas ni las explicaciones al navegador (anti-F12).
  * 3. Al terminar el examen, califica en el servidor, guarda el registro en Google Sheets
  *    ("Resultados - Simulador de Intervalos de Confianza"), compila un informe oficial en
- *    PDF con LaTeX real (pdflatex) y lo envía adjunto a mvillenam@udr.edu.ec.
+ *    PDF con LaTeX real (pdflatex) y lo envía adjunto a mvillena@ecotec.edu.ec.
  */
 
 const CONFIG = {
-  DOCENTE_EMAIL: 'mvillenam@udr.edu.ec',
+  DOCENTE_EMAIL: 'mvillena@ecotec.edu.ec',
   EXAM_QUESTION_COUNT: 10,
   EXAM_DURATION_MINUTES: 30,
   PASSING_SCORE_PERCENT: 60,

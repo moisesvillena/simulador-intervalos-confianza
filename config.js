@@ -10,7 +10,7 @@
  */
 window.SIMULADOR_CONFIG = {
   // Correo institucional del docente que recibe el informe PDF en LaTeX
-  docenteEmail: 'mvillenam@udr.edu.ec',
+  docenteEmail: 'mvillena@ecotec.edu.ec',
 
   // Subtítulo institucional
   institucion: 'Estadística Inferencial · Estimación por Intervalos de Confianza',
@@ -25,7 +25,7 @@ window.SIMULADOR_CONFIG = {
   supabaseAnonKey: '',
 
   // Respaldo FormSubmit (solo en modo vista previa si backendUrl está vacío)
-  formSubmitEndpoint: 'https://formsubmit.co/ajax/mvillenam@udr.edu.ec',
+  formSubmitEndpoint: 'https://formsubmit.co/ajax/mvillena@ecotec.edu.ec',
 
   // Parámetros del examen final
   examQuestionCount: 10,

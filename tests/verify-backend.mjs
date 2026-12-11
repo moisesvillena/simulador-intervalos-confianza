@@ -123,7 +123,7 @@ assert.strictEqual(submitData.nota, 70, 'Expected 70%');
 assert.strictEqual(submitData.aprobado, true, 'Expected aprobado=true');
 assert.strictEqual(submitData.pdfMethod, 'pdflatex', 'Expected pdflatex');
 assert.strictEqual(sentEmails.length, 1, 'Expected 1 email');
-assert.strictEqual(sentEmails[0].to, 'mvillenam@udr.edu.ec');
+assert.strictEqual(sentEmails[0].to, 'mvillena@ecotec.edu.ec');
 assert.strictEqual(sentEmails[0].attachments.length, 1);
 
 // 3. Replay protection
