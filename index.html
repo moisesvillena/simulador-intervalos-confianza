@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de Intervalos de Confianza (Estadística Inferencial): media Z y t de Student, población finita, proporciones, decisiones y examen seguro.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Simulador de Intervalos de Confianza · Estadística Inferencial</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a2f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='27'%3EIC%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      },
+      startup: {
+        ready: () => {
+          window.__mathJaxLoaded = true;
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async onerror="window.__mathJaxFailed = true;"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ ENCABEZADO ============ -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">μ±E</div>
+        <div class="brand-text">
+          <h1>Simulador de Intervalos de Confianza</h1>
+          <p id="headerSubtitle">Estadística Inferencial · Estimación por Intervalos de Confianza</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="security-pill preview" id="securityBadge">Vista previa local</span>
+        <span class="session-pill" id="sessionId">Sesión #------</span>
+      </div>
+    </header>
+
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="app-nav" aria-label="Secciones del simulador">
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" id="tab-teoria" data-tab="teoria">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Teoría y Fórmulas
+        </button>
+        <button type="button" class="tab-btn" id="tab-practica" data-tab="practica">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Práctica Aleatoria
+        </button>
+        <button type="button" class="tab-btn" id="tab-examen" data-tab="examen">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          Examen Final
+        </button>
+      </div>
+      <button type="button" class="btn-table-ref no-print" id="btnOpenRefTable">
+        Tabla Z y t
+      </button>
+    </nav>
+
+    <main>
+      <!-- ============ MÓDULO 1: TEORÍA ============ -->
+      <section id="teoria" class="section active" aria-labelledby="headingTeoria">
+        <div class="section-head">
+          <h2 id="headingTeoria">Guía Teórica: Intervalos de Confianza</h2>
+          <p>Aprende a identificar qué distribución ($Z$ o $t$), cuándo aplicar el factor de corrección para población finita (FPC) y cómo interpretar o tomar decisiones con un intervalo.</p>
+        </div>
+
+        <div class="theory-grid">
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Media con Muestra Grande ($n \ge 30$)</h3>
+              <span class="theory-num">01</span>
+            </div>
+            <div class="formula-box">$$IC = \bar{x} \pm z_{\alpha/2} \cdot \frac{s}{\sqrt{n}}$$</div>
+            <div class="example-box"><strong>Clave:</strong> Si el problema da la <em>varianza</em> $s^2$, primero calcula $s = \sqrt{s^2}$. Se usa cuando la población es infinita o $\dfrac{n}{N} \le 5\%$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Población Finita ($n/N > 5\%$)</h3>
+              <span class="theory-num">02</span>
+            </div>
+            <div class="formula-box">$$IC = \bar{x} \pm z_{\alpha/2} \cdot \frac{s}{\sqrt{n}} \cdot \sqrt{\frac{N - n}{N - 1}}$$</div>
+            <div class="example-box"><strong>Ejemplo:</strong> $N = 400$, $n = 140 \Rightarrow \dfrac{140}{400} = 35\% > 5\%$. Multiplica el error estándar por el factor FPC $\sqrt{\dfrac{N-n}{N-1}}$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Muestra Pequeña ($n < 30$, $t$ de Student)</h3>
+              <span class="theory-num">03</span>
+            </div>
+            <div class="formula-box">$$IC = \bar{x} \pm t_{\alpha/2,\; n-1} \cdot \frac{s}{\sqrt{n}} \quad \text{(con FPC si } \tfrac{n}{N} > 5\%\text{)}$$</div>
+            <div class="example-box"><strong>Con datos crudos:</strong> Calcula $\bar{x} = \dfrac{\sum x_i}{n}$, $s = \sqrt{\dfrac{\sum(x_i-\bar{x})^2}{n-1}}$ y busca $t$ con $gl = n - 1$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Proporción Poblacional ($p$)</h3>
+              <span class="theory-num">04</span>
+            </div>
+            <div class="formula-box">$$IC_p = \hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}\hat{q}}{n}} \cdot \sqrt{\frac{N - n}{N - 1}}$$</div>
+            <div class="example-box"><strong>Donde:</strong> $\hat{p} = \dfrac{x}{n}$ y $\hat{q} = 1 - \hat{p}$. Omite el factor FPC si la población es desconocida o $\dfrac{n}{N} \le 5\%$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Estimación del Total Poblacional</h3>
+              <span class="theory-num">05</span>
+            </div>
+            <div class="formula-box">$$IC_{\text{Total}} = \left[\, N \cdot L_{\text{inf}},\;\; N \cdot L_{\text{sup}} \,\right]$$</div>
+            <div class="example-box"><strong>Auditorías:</strong> Para estimar cuántas facturas defectuosas hay en $N = 500$, calcula primero $IC_p$ con FPC y multiplica ambos límites por $N$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Decisiones y Comparación de Confianza</h3>
+              <span class="theory-num">06</span>
+            </div>
+            <div class="formula-box">$$\mu_0 \notin IC \Rightarrow \text{Evidencia contra } \mu_0$$</div>
+            <div class="example-box"><strong>Regla práctica:</strong> Mayor confianza ($95\%$ vs $90\%$) produce un intervalo <em>más ancho</em> (menos preciso pero más seguro). Si el valor teórico $\mu_0$ cae dentro del IC, los datos son compatibles con $\mu_0$.</div>
+          </article>
+        </div>
+
+        <div class="ref-tables-wrap">
+          <div class="ref-card">
+            <h3>Valores Críticos $z_{\alpha/2}$ (Normal Estándar)</h3>
+            <table class="stat-table" id="theoryZTable"></table>
+          </div>
+          <div class="ref-card">
+            <h3>Valores Críticos $t_{\alpha/2,\;gl}$ (Student, dos colas)</h3>
+            <table class="stat-table" id="theoryTTable"></table>
+          </div>
+        </div>
+
+        <div class="section-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btnGoPractice">Comenzar Práctica →</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btnGoExam">Ir al Examen Final</button>
+        </div>
+      </section>
+
+      <!-- ============ MÓDULO 2: PRÁCTICA ============ -->
+      <section id="practica" class="section" aria-labelledby="headingPractica">
+        <div class="section-head">
+          <h2 id="headingPractica">Módulo de Práctica</h2>
+          <p>Cada práctica genera problemas con datos totalmente nuevos. Puedes abrir la <strong>Tabla Z y t</strong> en cualquier momento sin perder tu avance.</p>
+        </div>
+
+        <div class="filter-bar" id="practiceFilters" role="group" aria-label="Filtrar ejercicios por tema">
+          <button type="button" class="filter-chip active" data-cat="TODAS">Todos los temas</button>
+          <button type="button" class="filter-chip" data-cat="Distribución Z">Media (Z)</button>
+          <button type="button" class="filter-chip" data-cat="Población Finita">Población Finita</button>
+          <button type="button" class="filter-chip" data-cat="t de Student">Media (t de Student)</button>
+          <button type="button" class="filter-chip" data-cat="Proporción">Proporción y Total</button>
+          <button type="button" class="filter-chip" data-cat="Decisión">Decisión con IC</button>
+          <button type="button" class="filter-chip" data-cat="Concepto">Concepto</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card ok">
+            <span class="metric-label">Correctas</span>
+            <span class="metric-value" id="pCorrect">0</span>
+          </div>
+          <div class="metric-card bad">
+            <span class="metric-label">Incorrectas</span>
+            <span class="metric-value" id="pIncorrect">0</span>
+          </div>
+          <div class="metric-card rem">
+            <span class="metric-label">Restantes</span>
+            <span class="metric-value" id="pRemaining">10</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="practiceProgress" style="width: 0%;"></div>
+        </div>
+
+        <div id="practiceContainer" class="exercise-card"></div>
+
+        <div class="exercise-footer">
+          <button type="button" class="btn btn-outline" id="btnPrevPractice" disabled>← Anterior</button>
+          <button type="button" class="btn btn-danger-soft" id="btnResetPractice">Generar nueva práctica</button>
+          <button type="button" class="btn btn-primary" id="btnNextPractice" disabled>Siguiente →</button>
+        </div>
+        <p class="keyboard-hint">Atajos de teclado: teclas A–D (o 1–4) para responder · flechas ← / → para navegar.</p>
+      </section>
+
+      <!-- ============ MÓDULO 3: EXAMEN FINAL ============ -->
+      <section id="examen" class="section" aria-labelledby="headingExamen">
+        <div class="section-head">
+          <h2 id="headingExamen">Examen Final</h2>
+          <p>Cada intento genera 10 problemas únicos con datos completamente aleatorios. Las respuestas se califican en el servidor y se envía un informe PDF en LaTeX al docente.</p>
+        </div>
+
+        <div id="examStart" class="exam-intro">
+          <div id="backendSetupNotice" class="info-banner setup" style="display:none;">
+            <strong>Modo Vista Previa Local:</strong> Aún no se ha vinculado la URL de Google Apps Script en <code>config.js</code>. Cuando la conectes, las respuestas quedarán 100% ocultas ante F12, se guardarán en Google Sheets y llegará un informe PDF en LaTeX a <code>mvillenam@udr.edu.ec</code>.
+          </div>
+
+          <div class="exam-rules">
+            <div class="rule-box">
+              <strong id="ruleCount">10 preguntas</strong>
+              <span>Datos únicos por intento</span>
+            </div>
+            <div class="rule-box">
+              <strong id="ruleDuration">30 minutos</strong>
+              <span>Tiempo máximo</span>
+            </div>
+            <div class="rule-box">
+              <strong id="rulePass">60% mínima</strong>
+              <span>Nota aprobatoria</span>
+            </div>
+          </div>
+
+          <div class="student-card">
+            <h3>Datos del Estudiante</h3>
+            <p class="subtitle">Ten a mano tu calculadora. Puedes consultar el botón <strong>Tabla Z y t</strong> arriba durante todo el examen sin salir de esta pestaña.</p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="studentFirstName">Nombre <span class="req">*</span></label>
+                <input type="text" id="studentFirstName" class="input-control" placeholder="Ej. María" autocomplete="given-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentLastName">Apellido <span class="req">*</span></label>
+                <input type="text" id="studentLastName" class="input-control" placeholder="Ej. Villena" autocomplete="family-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentEmail">Correo institucional <span class="opt">(opcional)</span></label>
+                <input type="email" id="studentEmail" class="input-control" placeholder="estudiante@udr.edu.ec" autocomplete="email" maxlength="100">
+              </div>
+              <div class="form-field">
+                <label for="studentCourse">Paralelo / Curso <span class="opt">(opcional)</span></label>
+                <input type="text" id="studentCourse" class="input-control" placeholder="Ej. Nivel 2 - Paralelo A" maxlength="40">
+              </div>
+            </div>
+
+            <div id="studentFormError" class="form-error" role="alert"></div>
+
+            <div class="info-banner mail">
+              <strong>Envío automático del informe PDF en LaTeX:</strong> <span id="targetEmailDisplay">mvillenam@udr.edu.ec</span>
+            </div>
+          </div>
+
+          <div class="section-cta">
+            <button type="button" class="btn btn-success btn-lg" id="btnStartExam">Iniciar Examen Final →</button>
+          </div>
+        </div>
+
+        <div id="examContent" style="display:none;">
+          <div class="exam-topbar">
+            <div class="timer-badge" id="timer">30:00</div>
+            <div class="student-tag" id="examStudentBadge">Estudiante</div>
+            <span class="question-counter" id="examCounter">Pregunta 1 de 10</span>
+          </div>
+
+          <div id="tabWarningBar" class="tab-warning-bar" role="status"></div>
+          <div class="exam-dots" id="examDots" aria-label="Navegación de preguntas"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="examProgress" style="width: 0%;"></div>
+          </div>
+
+          <div id="examContainer" class="exercise-card"></div>
+
+          <div class="exercise-footer">
+            <button type="button" class="btn btn-outline" id="btnPrevExam" disabled>← Anterior</button>
+            <button type="button" class="btn btn-primary" id="btnNextExam" disabled>Siguiente →</button>
+          </div>
+        </div>
+
+        <div id="examResult" class="result-summary" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Simulador de Intervalos de Confianza · Estadística Inferencial</span>
+      <span>Ejercicios paramétricos aleatorios · Material universitario</span>
+    </footer>
+  </div>
+
+  <!-- Modal de confirmación de envío -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">¿Finalizar y enviar examen?</h3>
+      <p id="confirmModalMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirmModalCancel">Seguir respondiendo</button>
+        <button type="button" class="btn btn-success" id="confirmModalOk">Finalizar y enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Tabla de Valores Críticos Z y t -->
+  <div class="modal-backdrop" id="refTableModal" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="refModalTitle" style="margin:0;">Tabla de Valores Críticos ($Z$ y $t$ de Student)</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseRefTable">Cerrar ✕</button>
+      </div>
+      <p style="margin-bottom:14px;">Usa estos valores críticos estándar para calcular tus intervalos (redondea los límites finales a 2 decimales para medias y 4 decimales para proporciones).</p>
+      <div class="ref-tables-wrap" style="margin-top:0;">
+        <div class="ref-card">
+          <h3>Normal Estándar $z_{\alpha/2}$</h3>
+          <table class="stat-table" id="modalZTable"></table>
+        </div>
+        <div class="ref-card">
+          <h3>Student $t_{\alpha/2,\;gl}$ ($gl = n - 1$)</h3>
+          <table class="stat-table" id="modalTTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="stats-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
